@@ -28,3 +28,13 @@ Use this backlog with REQUIREMENTS-MATRIX.md, which remains the detailed functio
 
 ## Checkpoint
 Storage policy recorded; existing CI tests but does not itself establish a durable production release. Complete P0 prerequisites before any production deployment or irreversible cleanup. Respect separate legacy applications; do not recreate a VPS installation merely for cleanup. Continue remaining verified unblocked work; preserve explicit blockers.
+
+### Storage policy checkpoint — 2026-12-03
+- [x] Implement read-only release inventory with explicit ownership marker, existing shared lock, distinct current/previous pointers, manifest validation and fail-closed review status.
+- [x] Add seven synthetic safety tests and wire them to hosted CI (execution result must still be checked).
+- [x] Recheck hosted workflow definition: explicit TypeScript gate, production build and standalone layout checks are present.
+- [ ] Verify CI results and add a clean-room runtime smoke test with isolated synthetic data; check package exclusions before publishing.
+- [ ] Publish and download-verify durable versioned releases; establish an approved dedicated environment root and shared deployment lock before adding apply mode.
+- [ ] Complete active-reference, nested-mount, backup/rollback and recovery verification; implement locked deletion, reporting, log rotation and post-deployment integration. Do not enable destructive retention on a shared or unapproved root.
+- [ ] Resume functional P1 backlog after P0 deployment gates, continuing independent module work where possible.
+No public operational paths, customer data, credentials or security evidence belong in this backlog. No production health or recovery certification is implied by the inventory.
