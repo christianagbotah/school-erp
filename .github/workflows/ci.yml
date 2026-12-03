@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test read-only release retention inventory
+        run: python3 -m unittest discover -s tests -p test_vps_storage_inventory.py
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
