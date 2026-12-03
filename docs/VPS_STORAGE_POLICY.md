@@ -20,3 +20,8 @@ Never delete databases, transaction history, volumes, customer/media/financial r
 
 ## Verification
 Check website, APIs, DB, workers, schedules, authentication, media, critical workflows, backup restore, CI, deployment and emergency rollback. If no deployment exists, mark checks not applicable/unverified rather than claiming health. Maintain actionable blockers in EXECUTION_BACKLOG.md. No deployment or cleanup is authorized merely by this document.
+
+## Read-only inventory implementation
+Run `python3 scripts/vps_storage_inventory.py --root /absolute/approved/environment` only on a dedicated authorized root. The deployment controller must create a regular shared `.deployment.lock`, a `.school-erp-environment.json` marker identifying this repository and production/staging, and distinct relative current/previous symlinks into the release directory. Each release requires a regular release.json identifying repository, release_id, tag and SHA-256. The inventory takes a nonblocking exclusive lock, validates markers and pointers, and emits JSON to stdout; it never deletes. Unknown directories are protected. A declared digest is not artifact verification. A review-required entry is not approval to remove it. Before implementing apply mode, verify nested mounts, active open-file/process and service references, independent recovery downloads/checksums, and rollback under the same deployment lock. Store actual audit output only in protected operational storage.
+
+The inventory tests run on GitHub-hosted CI. No VPS scheduled job or automated deletion is enabled while the deployment architecture and rollback evidence remain unverified.
