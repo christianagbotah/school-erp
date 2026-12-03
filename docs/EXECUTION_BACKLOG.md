@@ -7,7 +7,8 @@ Use this backlog with REQUIREMENTS-MATRIX.md, which remains the detailed functio
 - [x] Identify existing hosted CI and check durable release inventory (no releases at initial review).
 - [ ] Audit tracked configuration and data fixtures for secrets or personal data; rotate any exposed credentials, remove sensitive tracked material securely.
 - [ ] Complete full project ownership inventory; verify deployment roots, processes, services, mounts, database/backup ownership and locks. Do not infer ownership from app branding.
-- [ ] Add explicit type-check gate, production build and clean-room runtime smoke tests to hosted CI; require successful gates before publication.
+- [x] Add explicit type-check, production build and standalone layout checks to hosted CI (implementation committed; execution certification pending).
+- [ ] Verify new hosted CI gates pass; implement clean-room runtime smoke tests and require all gates before publication.
 - [ ] Generate immutable runtime packages from certified commit, exclude sensitive files, publish GitHub release with SHA-256 manifest and release notes; verify download and recovery.
 - [ ] Implement and test project-specific deployment/rollback and dry-run retention tool with shared deployment lock, validated current/previous release pointers, dependency and recovery checks. Integrate central monitoring only after authorized deployment root exists.
 - [ ] Verify isolated production/staging DB architecture, migration safety, off-server backups and restore; validate authentication, API, workers, scheduled tasks, uploads and critical workflows before go-live.
