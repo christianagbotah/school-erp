@@ -51,3 +51,15 @@ jobs:
 
       - name: Domain + API integration tests
         run: bun test tests/domain.test.ts tests/api.test.ts
+
+      - name: Explicit TypeScript gate
+        run: bunx tsc --noEmit
+
+      - name: Production build
+        run: bun run build
+
+      - name: Verify standalone build layout
+        run: |
+          test -f .next/standalone/server.js
+          test -d .next/standalone/.next/static
+          test -d .next/standalone/public
